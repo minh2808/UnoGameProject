@@ -1,5 +1,6 @@
 package com.ptit.uno.server.dao;
 
+import com.ptit.uno.model.MatchAction;
 import com.ptit.uno.model.Player;
 
 import java.sql.Connection;
@@ -76,6 +77,36 @@ public class MatchDAO extends DAO {
             System.err.println("[MatchDAO] Lỗi saveMatchResult: " + e.getMessage());
         }
         return -1;
+    }
+
+    /**
+     * Lưu nhật ký hành động của ván đấu vào bảng `match_action` (batch insert 1 lần khi ván kết thúc).
+     */
+    public void saveMatchActions(int matchId, List<MatchAction> actions) {
+        Connection connection = getConnection();
+        if (connection == null || actions == null || actions.isEmpty()) {
+            return;
+        }
+
+        String sql = "INSERT INTO `match_action`(match_id, user_id, turn_number, action_type, card_played, "
+                + "cards_count_after, score_impact, description, created_at) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            for (MatchAction a : actions) {
+                ps.setInt(1, matchId);
+                ps.setInt(2, a.getUserId());
+                ps.setInt(3, a.getTurnNumber());
+                ps.setString(4, a.getActionType());
+                ps.setString(5, a.getCardPlayed());
+                ps.setInt(6, a.getCardsCountAfter());
+                ps.setInt(7, a.getScoreImpact());
+                ps.setString(8, a.getDescription());
+                ps.setTimestamp(9, a.getCreatedAt() != null ? a.getCreatedAt() : new Timestamp(System.currentTimeMillis()));
+                ps.addBatch();
+            }
+            ps.executeBatch();
+        } catch (Exception e) {
+            System.err.println("[MatchDAO] Lỗi saveMatchActions: " + e.getMessage());
+        }
     }
 
     /**

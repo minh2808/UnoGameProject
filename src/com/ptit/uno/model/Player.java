@@ -1,8 +1,10 @@
 package com.ptit.uno.model;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Đại diện cho người chơi ngồi tại 1 ghế trong ván đấu UNO.
@@ -13,13 +15,16 @@ public class Player implements Serializable {
     private int userId;
     private String username;
     private int seatNumber; // 0, 1, 2, 3
-    private List<Card> hand;
+    // transient: bài trên tay KHÔNG đi kèm khi gửi Room qua mạng (chống lộ bài cho người ở sảnh).
+    // Bài của từng người chỉ được gửi riêng qua PLAYER_HAND_UPDATE.
+    // CopyOnWriteArrayList: an toàn khi luồng khác sao chép/duyệt danh sách trong lúc GameManager đang sửa.
+    private transient List<Card> hand;
     private boolean isUno;
     private boolean isBot;
     private boolean isReady;
 
     public Player() {
-        this.hand = new ArrayList<Card>();
+        this.hand = new CopyOnWriteArrayList<Card>();
         this.isUno = false;
         this.isBot = false;
         this.isReady = false;
@@ -61,7 +66,7 @@ public class Player implements Serializable {
     }
 
     public void setHand(List<Card> hand) {
-        this.hand = hand;
+        this.hand = (hand != null) ? new CopyOnWriteArrayList<Card>(hand) : new CopyOnWriteArrayList<Card>();
     }
 
     public boolean isUno() {
@@ -94,7 +99,7 @@ public class Player implements Serializable {
 
     public void addCard(Card card) {
         if (this.hand == null) {
-            this.hand = new ArrayList<Card>();
+            this.hand = new CopyOnWriteArrayList<Card>();
         }
         this.hand.add(card);
     }
@@ -104,6 +109,12 @@ public class Player implements Serializable {
             return this.hand.remove(card);
         }
         return false;
+    }
+
+    // Field transient không được khôi phục khi đọc từ Socket -> khởi tạo lại tay bài rỗng
+    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+        in.defaultReadObject();
+        this.hand = new CopyOnWriteArrayList<Card>();
     }
 
     @Override

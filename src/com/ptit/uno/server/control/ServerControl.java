@@ -190,7 +190,8 @@ public class ServerControl {
     public void sendHandUpdate(int userId, List<Card> hand) {
         for (ClientHandler ch : activeClients) {
             if (ch.getCurrentUser() != null && ch.getCurrentUser().getId() == userId) {
-                ch.sendMessage(new Message(MessageType.PLAYER_HAND_UPDATE, hand));
+                // Gửi bản sao để việc tuần tự hóa không đụng vào danh sách bài GameManager đang thay đổi
+                ch.sendMessage(new Message(MessageType.PLAYER_HAND_UPDATE, new ArrayList<Card>(hand)));
                 break;
             }
         }

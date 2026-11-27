@@ -27,6 +27,10 @@ public class GameManager {
     private GameState gameState;
     private int totalTurnsCount;
 
+    // Nhật ký hành động của ván (ghi vào bảng match_action khi ván kết thúc)
+    private final List<MatchAction> actionLog = new ArrayList<MatchAction>();
+    private int turnNumber; // Số thứ tự lượt đi hiện tại (bắt đầu từ 1)
+
     private ScheduledExecutorService timerExecutor;
     private ScheduledFuture<?> timerTask;
 
@@ -43,6 +47,8 @@ public class GameManager {
      */
     public synchronized void startGame() {
         totalTurnsCount = 0;
+        turnNumber = 1;
+        actionLog.clear();
         initDeck();
 
         // Chia cho mỗi người 7 lá bài
@@ -53,6 +59,7 @@ public class GameManager {
                 p.addCard(drawCardFromDeck());
             }
             serverControl.sendHandUpdate(p.getUserId(), p.getHand());
+            logAction(p, MatchAction.DEAL, null, 0, p.getUsername() + " được chia 7 lá bài");
         }
 
         // Bốc lá bài đầu tiên lật lên bàn (chỉ cho phép lá SỐ)
@@ -181,6 +188,7 @@ public class GameManager {
 
         gameState.setLastActionLog(player.getUsername() + " đã đánh lá " + foundCard +
                 (foundCard.isWild() ? " (Chọn màu " + gameState.getActiveColor() + ")" : ""));
+        logAction(player, MatchAction.PLAY_CARD, foundCard, 0, gameState.getLastActionLog());
 
         // Kiểm tra hết bài -> Thắng cuộc
         if (player.getCardCount() == 0) {
@@ -197,6 +205,7 @@ public class GameManager {
         }
 
         // Chuyển lượt kế tiếp
+        turnNumber++;
         advanceTurn();
         startTurnTimer();
         broadcastGameState();
@@ -219,6 +228,7 @@ public class GameManager {
                     if (c2 != null) p.addCard(c2);
 
                     gameState.setLastActionLog("HỆ THỐNG: " + p.getUsername() + " quên hô UNO trong 5 giây! Bị phạt bốc 2 lá bài.");
+                    logAction(p, MatchAction.UNO_PENALTY, null, 0, gameState.getLastActionLog());
                     serverControl.sendHandUpdate(userId, p.getHand());
                     broadcastGameState();
                 }
@@ -230,6 +240,14 @@ public class GameManager {
      * Xử lý yêu cầu bốc bài từ người chơi.
      */
     public synchronized void handleDrawCard(int userId) {
+        drawCardForTurn(userId, false);
+    }
+
+    /**
+     * Bốc 1 lá cho người đang tới lượt rồi chuyển lượt.
+     * @param byTimeout true nếu do hết 15 giây (hệ thống tự bốc), false nếu người chơi chủ động bốc
+     */
+    private synchronized void drawCardForTurn(int userId, boolean byTimeout) {
         Player player = room.getPlayer(userId);
         if (player == null || player.getSeatNumber() != gameState.getCurrentTurnSeat()) {
             return;
@@ -243,8 +261,12 @@ public class GameManager {
             }
             gameState.setLastActionLog(player.getUsername() + " đã bốc 1 lá bài.");
             serverControl.sendHandUpdate(userId, player.getHand());
+            logAction(player, byTimeout ? MatchAction.TIMEOUT_DRAW : MatchAction.DRAW_CARD, null, 0,
+                    byTimeout ? "Hết 15 giây! " + player.getUsername() + " bị hệ thống tự động bốc 1 lá bài."
+                              : player.getUsername() + " chủ động bốc 1 lá bài.");
         }
 
+        turnNumber++;
         advanceTurn();
         startTurnTimer();
         broadcastGameState();
@@ -258,6 +280,7 @@ public class GameManager {
         if (player != null && player.getCardCount() <= 2) {
             player.setUno(true);
             gameState.setLastActionLog(player.getUsername() + " đã hô: 'UNO!!!'");
+            logAction(player, MatchAction.CALL_UNO, null, 0, gameState.getLastActionLog());
             broadcastGameState();
         }
     }
@@ -282,6 +305,8 @@ public class GameManager {
                 nextPlayer.addCard(drawCardFromDeck());
                 nextPlayer.addCard(drawCardFromDeck());
                 serverControl.sendHandUpdate(nextPlayer.getUserId(), nextPlayer.getHand());
+                logAction(nextPlayer, MatchAction.DRAW_PENALTY, card, 0,
+                        nextPlayer.getUsername() + " bị +2: bốc 2 lá và mất lượt");
             }
             gameState.setCurrentTurnSeat(nextSeat);
         } else if (card.getValue() == CardValue.WILD_DRAW_FOUR) {
@@ -293,6 +318,8 @@ public class GameManager {
                     nextPlayer.addCard(drawCardFromDeck());
                 }
                 serverControl.sendHandUpdate(nextPlayer.getUserId(), nextPlayer.getHand());
+                logAction(nextPlayer, MatchAction.DRAW_PENALTY, card, 0,
+                        nextPlayer.getUsername() + " bị +4: bốc 4 lá và mất lượt");
             }
             gameState.setCurrentTurnSeat(nextSeat);
         }
@@ -335,7 +362,7 @@ public class GameManager {
                         Player currentPlayer = room.getPlayerBySeat(gameState.getCurrentTurnSeat());
                         if (currentPlayer != null) {
                             gameState.setLastActionLog("Hết 15s! " + currentPlayer.getUsername() + " bị tự động bốc bài.");
-                            handleDrawCard(currentPlayer.getUserId());
+                            drawCardForTurn(currentPlayer.getUserId(), true);
                         }
                     }
                 }
@@ -369,6 +396,8 @@ public class GameManager {
         if (remainingWinner != null) {
             String log = disconnectedPlayer.getUsername() + " đã ngắt kết nối/thoát trận! " 
                     + remainingWinner.getUsername() + " giành chiến thắng!";
+            logAction(disconnectedPlayer, MatchAction.LEAVE_GAME, null, 0,
+                    disconnectedPlayer.getUsername() + " thoát trận / mất kết nối");
             handleGameOver(remainingWinner, log);
 
             // Sau khi ván kết thúc, xóa người chơi đã thoát khỏi phòng
@@ -415,6 +444,7 @@ public class GameManager {
         Map<Integer, Integer> scoreChanges = new HashMap<Integer, Integer>();
         scoreChanges.put(winner.getUserId(), 20);
         userDAO.updateStats(winner.getUserId(), 20, true);
+        logAction(winner, MatchAction.WIN, null, 20, gameState.getLastActionLog());
         ClientHandler winnerHandler = serverControl.getClientById(winner.getUserId());
         if (winnerHandler != null && winnerHandler.getCurrentUser() != null) {
             User wu = winnerHandler.getCurrentUser();
@@ -427,6 +457,8 @@ public class GameManager {
             if (p.getUserId() != winner.getUserId()) {
                 scoreChanges.put(p.getUserId(), -20);
                 userDAO.updateStats(p.getUserId(), -20, false);
+                logAction(p, MatchAction.LOSE, null, -20,
+                        p.getUsername() + " thua ván, còn " + p.getCardCount() + " lá trên tay");
                 ClientHandler loserHandler = serverControl.getClientById(p.getUserId());
                 if (loserHandler != null && loserHandler.getCurrentUser() != null) {
                     User lu = loserHandler.getCurrentUser();
@@ -436,8 +468,11 @@ public class GameManager {
             }
         }
 
-        // Lưu vào CSDL qua MatchDAO
-        matchDAO.saveMatchResult(room.getName(), winner.getUserId(), totalTurnsCount, room.getPlayers(), scoreChanges);
+        // Lưu vào CSDL qua MatchDAO: tổng quan ván (match), người tham gia (match_player), nhật ký hành động (match_action)
+        int matchId = matchDAO.saveMatchResult(room.getName(), winner.getUserId(), totalTurnsCount, room.getPlayers(), scoreChanges);
+        if (matchId > 0) {
+            matchDAO.saveMatchActions(matchId, this.actionLog);
+        }
 
         // Phát sóng trạng thái bàn cờ (Game Over) đến người chơi trước khi cập nhật phòng
         broadcastGameState();
@@ -472,6 +507,18 @@ public class GameManager {
         gameState.setPlayerSummaries(summaries);
 
         serverControl.broadcastToRoom(room.getId(), gameState);
+    }
+
+    /**
+     * Ghi 1 hành động vào nhật ký ván đấu (gọi bên trong các phương thức synchronized của GameManager).
+     */
+    private void logAction(Player p, String actionType, Card card, int scoreImpact, String description) {
+        if (p == null) {
+            return;
+        }
+        String cardText = (card != null) ? card.getColor() + " " + card.getValue() : null;
+        actionLog.add(new MatchAction(p.getUserId(), turnNumber, actionType, cardText,
+                p.getCardCount(), scoreImpact, description));
     }
 
     public GameState getGameState() {
