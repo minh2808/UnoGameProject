@@ -1,0 +1,685 @@
+/* ==========================================================
+   UNO MULTIPLAYER - CYBER DARK THEME
+   Bám sát phong cách thiết kế của UNO-Nhom6-mockup.html
+   Bảng màu:
+     Nền chính: #040b1f
+     Panel/Card: #081739 & #0a1a44
+     Viền neon xanh: #2f7bff (Soft: #1d4aa8)
+     Màu chữ: #eaf1ff (Muted: #8ea6d8)
+     Vàng điểm nhấn: #ffc83d
+     Xanh lục CTA: #16c47f
+     Đỏ cảnh báo: #e5383b
+   ========================================================== */
+
+.root {
+    -fx-font-family: 'Segoe UI', Arial, sans-serif;
+    -fx-base: #040b1f;
+    -fx-background-color: #040b1f;
+}
+
+/* Nền toàn màn hình */
+.auth-root {
+    -fx-background-color: radial-gradient(center 50% 45%, radius 90%, #0d276b 0%, #081739 45%, #040b1f 100%);
+    -fx-border-color: #2f7bff;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(three-pass-box, rgba(47, 123, 255, 0.35), 24, 0.2, 0, 0);
+}
+
+/* Thanh tiêu đề cửa sổ (Titlebar giả lập phong cách game) */
+.titlebar-box {
+    -fx-background-color: linear-gradient(to bottom, #0c1f55, #081739);
+    -fx-border-color: #2f7bff;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 8px 14px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.titlebar-title {
+    -fx-text-fill: #eaf1ff;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+}
+
+.titlebar-controls {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-spacing: 14px;
+}
+
+.window-control-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #8ea6d8;
+    -fx-font-size: 13px;
+    -fx-padding: 2px 6px;
+    -fx-cursor: hand;
+}
+
+.window-control-btn:hover {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: rgba(47, 123, 255, 0.25);
+    -fx-background-radius: 4px;
+}
+
+.window-control-close:hover {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #e5383b;
+    -fx-background-radius: 4px;
+}
+
+/* Hộp chứa nội dung form (Card Panel) */
+.auth-card {
+    -fx-background-color: rgba(7, 19, 54, 0.88);
+    -fx-background-radius: 10px;
+    -fx-border-color: #2f7bff;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 22px 24px;
+    -fx-effect: dropshadow(three-pass-box, rgba(47, 123, 255, 0.25), 16, 0.15, 0, 0);
+}
+
+/* Tiêu đề lớn phong cách Game */
+.big-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #eaf1ff;
+    -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.6), 4, 0.5, 0, 2);
+}
+
+.highlight-yellow {
+    -fx-text-fill: #ffc83d;
+    -fx-font-weight: 800;
+}
+
+/* Đường gạch ngang phát sáng neon */
+.neon-rule {
+    -fx-background-color: #2f7bff;
+    -fx-background-radius: 2px;
+    -fx-pref-height: 3px;
+    -fx-effect: dropshadow(three-pass-box, #2f7bff, 10, 0.4, 0, 0);
+}
+
+.neon-rule-yellow {
+    -fx-background-color: #ffc83d;
+    -fx-background-radius: 2px;
+    -fx-pref-height: 3px;
+    -fx-effect: dropshadow(three-pass-box, #ffc83d, 10, 0.4, 0, 0);
+}
+
+/* Trường nhãn */
+.field-label {
+    -fx-text-fill: #eaf1ff;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+}
+
+/* Ô nhập liệu */
+.auth-input,
+.text-field,
+.password-field {
+    -fx-background-color: #050f2c;
+    -fx-text-fill: #eaf1ff;
+    -fx-prompt-text-fill: #5b739e;
+    -fx-border-color: #1d4aa8;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 14px;
+}
+
+.auth-input:focused,
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #2f7bff;
+    -fx-background-color: #07153d;
+    -fx-effect: dropshadow(three-pass-box, rgba(47, 123, 255, 0.6), 8, 0.2, 0, 0);
+}
+
+/* Trường terminal (Host, Port có màu xanh neon) */
+.input-term {
+    -fx-text-fill: #4ff0a0;
+    -fx-font-family: 'Consolas', 'Courier New', monospace;
+    -fx-font-size: 13.5px;
+}
+
+/* Ô nhập lỗi (màu đỏ) */
+.input-error {
+    -fx-border-color: #e5383b;
+    -fx-effect: dropshadow(three-pass-box, rgba(229, 56, 59, 0.6), 8, 0.2, 0, 0);
+}
+
+/* Nhãn thông báo lỗi */
+.error-text {
+    -fx-text-fill: #ff5b62;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: normal;
+}
+
+/* Nút bấm Đăng nhập / Đăng ký (Xanh lục CTA) */
+.btn-primary {
+    -fx-background-color: linear-gradient(to bottom, #1ddb8f, #16c47f);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 7px;
+    -fx-border-color: #35e39b;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 9px 18px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(22, 196, 127, 0.35), 8, 0.2, 0, 2);
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to bottom, #25f09e, #1abf7d);
+    -fx-effect: dropshadow(three-pass-box, rgba(22, 196, 127, 0.65), 14, 0.3, 0, 2);
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #129e66;
+    -fx-translate-y: 1px;
+}
+
+/* Nút bấm phụ / Ghost (Chưa có tài khoản?, Quay lại) */
+.btn-ghost {
+    -fx-background-color: #0a1a46;
+    -fx-text-fill: #8ea6d8;
+    -fx-font-weight: bold;
+    -fx-font-size: 13.5px;
+    -fx-background-radius: 7px;
+    -fx-border-color: #1d4aa8;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 9px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-ghost:hover {
+    -fx-text-fill: #eaf1ff;
+    -fx-border-color: #2f7bff;
+    -fx-background-color: #10255c;
+    -fx-effect: dropshadow(three-pass-box, rgba(47, 123, 255, 0.4), 10, 0.2, 0, 0);
+}
+
+.btn-ghost:pressed {
+    -fx-background-color: #08163d;
+    -fx-translate-y: 1px;
+}
+
+/* Pill badge (nhãn tag nhỏ) */
+.badge-tag {
+    -fx-background-color: #132a66;
+    -fx-background-radius: 999px;
+    -fx-border-color: #1d4aa8;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+    -fx-text-fill: #ffc83d;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3px 10px;
+}
+
+/* Hero Section (Cột trái màn hình đăng nhập) */
+.hero-glow-circle {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%, rgba(47, 123, 255, 0.3) 0%, transparent 100%);
+}
+
+.hero-subtitle {
+    -fx-text-fill: #8ea6d8;
+    -fx-font-size: 13px;
+}
+
+/* Nút Vàng (Tạo phòng mới) */
+.btn-yellow {
+    -fx-background-color: linear-gradient(to bottom, #ffd86b, #ffc83d);
+    -fx-text-fill: #2a1c00;
+    -fx-font-weight: bold;
+    -fx-font-size: 13.5px;
+    -fx-background-radius: 7px;
+    -fx-border-color: #ffe08a;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 9px 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 200, 61, 0.35), 8, 0.2, 0, 2);
+}
+
+.btn-yellow:hover {
+    -fx-background-color: linear-gradient(to bottom, #ffe48a, #ffcf54);
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 200, 61, 0.65), 12, 0.3, 0, 2);
+}
+
+.btn-yellow:pressed {
+    -fx-background-color: #e0ab26;
+    -fx-translate-y: 1px;
+}
+
+/* Nút Đỏ (Đăng xuất, Rời phòng) */
+.btn-danger {
+    -fx-background-color: linear-gradient(to bottom, #f04e51, #e5383b);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 7px;
+    -fx-border-color: #ff6b6e;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: linear-gradient(to bottom, #ff6366, #eb4649);
+    -fx-effect: dropshadow(three-pass-box, rgba(229, 56, 59, 0.6), 10, 0.2, 0, 0);
+}
+
+.btn-danger:pressed {
+    -fx-background-color: #bd282b;
+    -fx-translate-y: 1px;
+}
+
+/* ==========================================================
+   BẢNG JAVAFX TABLEVIEW DARK CYBER (SẢNH CHÍNH)
+   ========================================================== */
+.table-view {
+    -fx-background-color: #050f2c;
+    -fx-background-radius: 8px;
+    -fx-border-color: #1d4aa8;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1.5px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #12337f, #0c2055);
+    -fx-border-color: #1d4aa8;
+    -fx-border-width: 0 0 1.5px 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-padding: 8px 6px;
+    -fx-alignment: CENTER;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ffc83d;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+}
+
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(47, 123, 255, 0.12);
+    -fx-border-width: 0 0 1px 0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: rgba(255, 255, 255, 0.02);
+}
+
+.table-row-cell:hover {
+    -fx-background-color: rgba(47, 123, 255, 0.18);
+    -fx-cursor: hand;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: rgba(22, 196, 127, 0.22);
+    -fx-border-color: #16c47f;
+    -fx-border-width: 1px 0 1px 0;
+}
+
+.table-row-cell .table-cell {
+    -fx-text-fill: #eaf1ff;
+    -fx-alignment: CENTER;
+    -fx-padding: 7px 6px;
+    -fx-font-size: 13px;
+}
+
+/* Các nhãn trạng thái trong bảng */
+.st-wait {
+    -fx-text-fill: #4ff0a0;
+    -fx-font-weight: bold;
+}
+
+.st-play {
+    -fx-text-fill: #ff9f1c;
+    -fx-font-weight: bold;
+}
+
+.st-free {
+    -fx-text-fill: #4ff0a0;
+}
+
+.st-busy {
+    -fx-text-fill: #ff5b62;
+}
+
+/* ==========================================================
+   ĐẤU TRƯỜNG PHÒNG CHỜ 1-1 (VS ARENA)
+   ========================================================== */
+.arena-card {
+    -fx-background-color: rgba(7, 19, 54, 0.82);
+    -fx-background-radius: 10px;
+    -fx-border-color: #2f7bff;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(three-pass-box, rgba(47, 123, 255, 0.25), 14, 0.15, 0, 0);
+}
+
+/* Chữ VS nghệ thuật giữa sàn đấu */
+.vs-label {
+    -fx-font-size: 64px;
+    -fx-font-weight: 800;
+    -fx-font-style: italic;
+    -fx-text-fill: linear-gradient(to bottom, #ffe57a, #ff9f1c);
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 159, 28, 0.8), 20, 0.4, 0, 0);
+}
+
+/* Khung hiển thị người chơi trên ghế */
+.seat-frame {
+    -fx-pref-width: 150px;
+    -fx-pref-height: 170px;
+    -fx-background-color: linear-gradient(to bottom, #0f2b6e, #081a47);
+    -fx-border-color: #2f7bff;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-width: 2px;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(three-pass-box, rgba(47, 123, 255, 0.35), 14, 0.2, 0, 0);
+}
+
+.seat-frame-empty {
+    -fx-background-color: rgba(8, 23, 57, 0.4);
+    -fx-border-color: #1d4aa8;
+    -fx-border-style: dashed;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-width: 2px;
+    -fx-alignment: CENTER;
+}
+
+.seat-ring-host {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%, rgba(229, 56, 59, 0.65) 0%, transparent 100%);
+}
+
+.seat-ring-guest {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%, rgba(47, 123, 255, 0.75) 0%, transparent 100%);
+}
+
+.badge-host {
+    -fx-background-color: #2a1c00;
+    -fx-border-color: #ffc83d;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-border-width: 1.5px;
+    -fx-text-fill: #ffc83d;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 1px 8px;
+}
+
+.seat-player-name {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.seat-empty-text {
+    -fx-text-fill: #8ea6d8;
+    -fx-font-size: 13.5px;
+}
+
+/* Khung log chat phòng chờ */
+.chat-log-area {
+    -fx-background-color: #050f2c;
+    -fx-background-radius: 6px;
+    -fx-border-color: #1d4aa8;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1.5px;
+    -fx-font-family: 'Consolas', 'Courier New', monospace;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #4ff0a0;
+}
+
+/* ==========================================================
+   LOBBY SEARCH & FILTER SEGMENTED BUTTONS
+   ========================================================== */
+.lobby-search-box {
+    -fx-background-color: #0b0d13;
+    -fx-background-radius: 5px;
+    -fx-padding: 4px 8px;
+    -fx-border-color: #2a303c;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.lobby-search-box:hover {
+    -fx-border-color: #3f4756;
+}
+
+.lobby-search-box-focused {
+    -fx-border-color: #2563eb !important;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.4), 6, 0.2, 0, 0);
+}
+
+.lobby-search-input,
+.lobby-search-input:focused {
+    -fx-background-color: transparent !important;
+    -fx-background-insets: 0 !important;
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0 !important;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #8c95a6;
+    -fx-padding: 0 4px;
+    -fx-font-size: 12px;
+    -fx-effect: null !important;
+}
+
+.segmented-button-bar {
+    -fx-background-color: #0b0d13;
+    -fx-background-radius: 5px;
+    -fx-border-color: #2a303c;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+    -fx-padding: 2px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 2px;
+}
+
+.segmented-button-bar .toggle-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #8c95a6;
+    -fx-font-size: 12px;
+    -fx-padding: 4px 10px;
+    -fx-background-radius: 4px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+    -fx-font-weight: 500;
+    -fx-min-width: -Infinity;
+    -fx-text-overrun: clip;
+}
+
+.segmented-button-bar .toggle-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: #cbd5e1;
+}
+
+.segmented-button-bar .toggle-button:selected {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.45), 6, 0.2, 0, 1);
+}
+
+.segmented-button-bar .toggle-button:selected:hover {
+    -fx-background-color: #3b82f6;
+}
+
+/* ==========================================================
+   NÚT MỜI BẠN ĐANG RẢNH (ONLINE USERS INVITE ACTION)
+   ========================================================== */
+.btn-invite-online {
+    -fx-background-color: linear-gradient(to bottom, #10b981, #059669);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 3px 10px;
+    -fx-background-radius: 4px;
+    -fx-border-color: #34d399;
+    -fx-border-width: 0.8px;
+    -fx-border-radius: 4px;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(three-pass-box, rgba(16, 185, 129, 0.4), 6, 0.2, 0, 1);
+}
+
+.btn-invite-online:hover {
+    -fx-background-color: linear-gradient(to bottom, #34d399, #10b981);
+    -fx-border-color: #6ee7b7;
+    -fx-effect: dropshadow(three-pass-box, rgba(52, 211, 153, 0.65), 10, 0.35, 0, 0);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.btn-invite-online:pressed {
+    -fx-background-color: #047857;
+    -fx-scale-x: 0.96;
+    -fx-scale-y: 0.96;
+}
+
+.btn-invited {
+    -fx-background-color: #1e2430;
+    -fx-text-fill: #8c95a6;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: normal;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 4px;
+    -fx-border-color: #2a303c;
+    -fx-border-width: 0.8px;
+    -fx-border-radius: 4px;
+    -fx-cursor: default;
+    -fx-effect: null;
+}
+
+.badge-you {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+    -fx-font-weight: bold;
+}
+
+/* ==========================================================
+   LOBBY BOTTOM ACTION BUTTONS (GHÉP NGẪU NHIÊN & MỜI BẠN)
+   ========================================================== */
+.btn-quick-match {
+    -fx-background-color: linear-gradient(to bottom, #f59e0b, #d97706);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #fbbf24;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(three-pass-box, rgba(245, 158, 11, 0.4), 8, 0.2, 0, 2);
+}
+
+.btn-quick-match:hover {
+    -fx-background-color: linear-gradient(to bottom, #fbbf24, #f59e0b);
+    -fx-border-color: #fde68a;
+    -fx-effect: dropshadow(three-pass-box, rgba(251, 191, 36, 0.65), 12, 0.35, 0, 0);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.btn-quick-match:pressed {
+    -fx-background-color: #b45309;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.btn-invite-selected {
+    -fx-background-color: linear-gradient(to bottom, #10b981, #059669);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #34d399;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(three-pass-box, rgba(16, 185, 129, 0.4), 8, 0.2, 0, 2);
+}
+
+.btn-invite-selected:hover {
+    -fx-background-color: linear-gradient(to bottom, #34d399, #10b981);
+    -fx-border-color: #6ee7b7;
+    -fx-effect: dropshadow(three-pass-box, rgba(52, 211, 153, 0.65), 12, 0.35, 0, 0);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.btn-invite-selected:pressed {
+    -fx-background-color: #047857;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* ==========================================================
+   CONTROLSFX NOTIFICATIONS - CYBER DARK THEME
+   ========================================================== */
+
+.notification-bar>.pane,
+.notification-bar.dark>.pane {
+    -fx-background-color: #040b1f, #0d276b, linear-gradient(to bottom, #0c2050 0%, #061230 100%);
+    -fx-background-insets: 0, 1, 2;
+    -fx-background-radius: 12px;
+    -fx-border-color: #2f7bff;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12px;
+    -fx-padding: 14px 18px;
+    -fx-effect: dropshadow(three-pass-box, rgba(47, 123, 255, 0.5), 24, 0.25, 0, 4);
+    -fx-min-width: 360px;
+    -fx-max-width: 440px;
+}
+
+.notification-bar>.pane .title,
+.notification-bar.dark>.pane .title {
+    -fx-font-size: 15px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #ffc83d;
+    -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.8), 3, 0.5, 0, 1);
+}
+
+.notification-bar>.pane .label,
+.notification-bar.dark>.pane .label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #eaf1ff;
+    -fx-line-spacing: 4px;
+}
+
+.notification-bar .close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4px;
+    -fx-cursor: hand;
+    -fx-padding: 4px;
+}
+
+.notification-bar .close-button:hover {
+    -fx-background-color: rgba(229, 56, 59, 0.35);
+}
+
+.notification-bar .button-bar {
+    -fx-padding: 8px 0 0 0;
+}
+
+.notification-bar .button-bar .button {
+    -fx-cursor: hand;
+}

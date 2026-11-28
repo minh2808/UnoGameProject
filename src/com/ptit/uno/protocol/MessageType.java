@@ -24,6 +24,10 @@ public enum MessageType implements Serializable {
     JOIN_ROOM_RESPONSE,
     LEAVE_ROOM_REQUEST,
     ROOM_UPDATE_BROADCAST,
+    
+    SPECTATE_ROOM_REQUEST,
+    SPECTATE_ROOM_RESPONSE,
+    SPECTATOR_STATE_BROADCAST,
 
     // --- Trong phòng chờ (Room Waiting) ---
     PLAYER_READY_REQUEST,
@@ -45,7 +49,15 @@ public enum MessageType implements Serializable {
     GET_MATCH_HISTORY_REQUEST,
     MATCH_HISTORY_RESPONSE,
 
-    // --- Giao tiếp & Trò chuyện ---
+    // --- Giao tiếp, Mời bạn & Trò chuyện ---
+    INVITE_PLAYER_REQUEST,
+    INVITE_PLAYER_NOTIFICATION,
+    INVITE_FEEDBACK,
     CHAT_MESSAGE,
-    ERROR_NOTIFICATION
+    ERROR_NOTIFICATION,
+
+    // --- Đấu lại (Rematch) ---
+    REMATCH_REQUEST,
+    REMATCH_RESPONSE,
+    REMATCH_START_COUNTDOWN
 }

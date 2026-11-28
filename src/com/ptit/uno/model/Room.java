@@ -1,8 +1,8 @@
 package com.ptit.uno.model;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Thực thể Room lưu trữ thông tin phòng chờ và bàn chơi.
@@ -12,6 +12,7 @@ public class Room implements Serializable {
 
     public static final String STATUS_WAITING = "WAITING";
     public static final String STATUS_PLAYING = "PLAYING";
+    public static final String STATUS_FINISHED = "FINISHED";
 
     private int id;
     private String name;
@@ -22,9 +23,11 @@ public class Room implements Serializable {
     private List<Player> players;
 
     public Room() {
-        this.maxPlayers = 4;
+        this.maxPlayers = 2;
         this.status = STATUS_WAITING;
-        this.players = new ArrayList<Player>();
+        // CopyOnWriteArrayList: Server có thể vừa tuần tự hóa Room (broadcast danh sách phòng)
+        // vừa có người vào/rời phòng ở luồng ClientHandler khác mà không bị ConcurrentModificationException
+        this.players = new CopyOnWriteArrayList<Player>();
     }
 
     public Room(int id, String name, int hostId, String hostName, int maxPlayers) {
@@ -33,7 +36,7 @@ public class Room implements Serializable {
         this.name = name;
         this.hostId = hostId;
         this.hostName = hostName;
-        this.maxPlayers = maxPlayers;
+        this.maxPlayers = (maxPlayers > 0) ? Math.min(maxPlayers, 2) : 2;
     }
 
     public int getId() {
@@ -73,7 +76,7 @@ public class Room implements Serializable {
     }
 
     public void setMaxPlayers(int maxPlayers) {
-        this.maxPlayers = maxPlayers;
+        this.maxPlayers = (maxPlayers > 0) ? Math.min(maxPlayers, 2) : 2;
     }
 
     public String getStatus() {
@@ -89,7 +92,7 @@ public class Room implements Serializable {
     }
 
     public void setPlayers(List<Player> players) {
-        this.players = players;
+        this.players = (players != null) ? new CopyOnWriteArrayList<Player>(players) : new CopyOnWriteArrayList<Player>();
     }
 
     public int getCurrentPlayerCount() {
